@@ -1,10 +1,24 @@
-﻿<p align="center"><img src="docs/images/echo-avatar.jpg" width="180" alt="Echo"></p>
+<p align="center"><img src="docs/images/echo-avatar.jpg" width="180" alt="Echo"></p>
 
 # Echo — 英语教学 QQ 机器人与教学工作台
 
 Echo 是一个面向英语教学团队的 QQ 机器人与网页工作台：支持班级名单、练习报表、日精进与接龙收集、学情汇总、考核提醒和英语学习对话。
 
 本仓库是从原项目整理出的**通用源码包**：不含公司课程资源、真实学生数据、账号凭据和内部部署资料。你可以自备模型、网关和空数据库运行它。
+
+> 不想自己动手？把 [让 AI 帮你安装](docs/AI-安装提示词.md) 里的提示词整段发给你的 AI 助手，它会按步骤装好并启动。
+
+## 界面预览
+
+> 以下截图均为**合成数据演示**，不是真实班级与学生。
+
+| 今日工作台 | APP 练习报表 |
+|---|---|
+| ![今日工作台](docs/images/dashboard.jpg) | ![APP 练习报表](docs/images/app-report.jpg) |
+
+| 任务收集 | 结课导出 |
+|---|---|
+| ![任务收集](docs/images/task-panel.jpg) | ![结课导出](docs/images/closure-options.jpg) |
 
 ## 运行环境
 
