@@ -1,0 +1,69 @@
+{
+  "name": "milestone-english-bot",
+  "version": "1.1.0-rc.12",
+  "private": true,
+  "description": "Windows 本地运行的 NapCatQQ / OneBot 11 英语学习机器人",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "overrides": {
+    "uuid": "^11.1.1",
+    "@prisma/config": {
+      "deepmerge-ts": "8.0.2",
+      "effect": "3.22.1"
+    }
+  },
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "chcp 65001 >NUL && node dist/server.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:env": "powershell -NoProfile -File scripts/check-environment.ps1",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run build",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:setup": "prisma generate && prisma db push",
+    "memory:check": "tsx scripts/check-memory.ts",
+    "eval": "tsx scripts/eval/run.ts",
+    "kb:reindex": "tsx scripts/reindex-knowledge.ts",
+    "kb:import:m1-text": "tsx scripts/import-m1-course-text.ts",
+    "kb:check:m1": "tsx scripts/import-m1-resources.ts --check",
+    "kb:import:m1": "tsx scripts/import-m1-resources.ts",
+    "kb:check:library": "tsx scripts/import-milestone-library.ts --check",
+    "kb:import:library": "tsx scripts/import-milestone-library.ts",
+    "kb:test-questions": "tsx scripts/test-question-matrix.ts"
+  },
+  "dependencies": {
+    "@fastify/websocket": "^11.3.0",
+    "@prisma/client": "^6.19.3",
+    "@tencent-connect/qqbot-nodejs": "^1.0.5",
+    "dotenv": "^17.4.2",
+    "fastify": "5.12.8",
+    "fflate": "^0.8.3",
+    "gray-matter": "^4.0.3",
+    "minisearch": "^7.2.0",
+    "pino": "^10.3.1",
+    "tencentcloud-sdk-nodejs-asr": "^4.1.273",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.1.2",
+    "@types/ws": "^8.18.1",
+    "eslint": "^10.8.0",
+    "pino-pretty": "^13.1.3",
+    "prettier": "^3.9.6",
+    "prisma": "^6.19.3",
+    "tsx": "^4.23.6",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.66.0",
+    "vitest": "^4.1.10",
+    "ws": "^8.21.2"
+  }
+}

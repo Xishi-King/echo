@@ -1,0 +1,19 @@
+node_modules
+dist
+coverage
+本地运行资料
+资源
+运维
+data
+docx-inspection
+# 课程原文必须保持用户提供的行文和标记，不由 Prettier 自动改写
+knowledge/M1/course-text
+knowledge/M4
+knowledge/M2
+knowledge/M3
+knowledge/M5
+# 归档的旧课程原文保持原样
+knowledge-archive
+package-lock.json
+*.sqlite
+*.db

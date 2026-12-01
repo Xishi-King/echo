@@ -1,0 +1,142 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  qqId              String             @id
+  firstSeenAt       DateTime           @default(now())
+  lastSeenAt        DateTime           @updatedAt
+  messages          MessageLog[]
+  conversationTurns ConversationTurn[]
+  handoffs          HandoffRecord[]
+}
+
+model Group {
+  qqId              String             @id
+  firstSeenAt       DateTime           @default(now())
+  lastSeenAt        DateTime           @updatedAt
+  messages          MessageLog[]
+  conversationTurns ConversationTurn[]
+  handoffs          HandoffRecord[]
+}
+
+model MessageLog {
+  id                String         @id @default(cuid())
+  onebotMessageId   String         @unique
+  userId            String
+  groupId           String?
+  chatKey           String
+  sourceType        String
+  originalText      String?
+  transcriptText    String?
+  replyText         String?
+  knowledgeChunkIds String?
+  outboundMessageId String?
+  messageTime       DateTime
+  status            String
+  errorType         String?
+  errorMessage      String?
+  /// 故障分类（timeout / network / auth / delivery_uncertain …），来自 classifyFailure。
+  failureKind       String?
+  failureRetryable  Boolean?
+  failureNeedsHuman Boolean?
+  handedOff         Boolean        @default(false)
+  handoffReason     String?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+  user              User           @relation(fields: [userId], references: [qqId])
+  group             Group?         @relation(fields: [groupId], references: [qqId])
+  handoff           HandoffRecord?
+
+  @@index([chatKey, messageTime])
+  @@index([status, createdAt])
+}
+
+model ConversationTurn {
+  id            String   @id @default(cuid())
+  chatKey       String
+  userId        String
+  groupId       String?
+  userText      String
+  assistantText String
+  sourceType    String
+  messageTime   DateTime
+  createdAt     DateTime @default(now())
+  user          User     @relation(fields: [userId], references: [qqId])
+  group         Group?   @relation(fields: [groupId], references: [qqId])
+
+  @@index([chatKey, messageTime])
+}
+
+model ProcessedMessage {
+  messageId String   @id
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([expiresAt])
+}
+
+model HandoffRecord {
+  id           String     @id @default(cuid())
+  messageLogId String     @unique
+  userId       String
+  groupId      String?
+  reason       String
+  status       String     @default("PENDING")
+  createdAt    DateTime   @default(now())
+  resolvedAt   DateTime?
+  messageLog   MessageLog @relation(fields: [messageLogId], references: [id])
+  user         User       @relation(fields: [userId], references: [qqId])
+  group        Group?     @relation(fields: [groupId], references: [qqId])
+
+  @@index([status, createdAt])
+}
+
+model StudentMemory {
+  id         String   @id @default(cuid())
+  chatKey    String
+  userId     String
+  groupId    String?
+  kind       String
+  content    String
+  sourceType String?
+  createdAt  DateTime @default(now())
+
+  @@index([chatKey, createdAt])
+  @@index([userId, createdAt])
+}
+
+model UserProfile {
+  qqId      String   @id
+  nickname  String?
+  updatedAt DateTime @updatedAt
+}
+
+model GroupMemberProfile {
+  groupId   String
+  qqId      String
+  nickname  String?
+  card      String?
+  updatedAt DateTime @updatedAt
+
+  @@id([groupId, qqId])
+  @@index([qqId])
+}
+
+model GroupMemoryEntry {
+  id          String   @id @default(cuid())
+  groupId     String
+  userId      String?
+  displayName String?
+  role        String
+  text        String
+  createdAt   DateTime @default(now())
+
+  @@index([groupId, createdAt])
+  @@index([userId, groupId])
+}

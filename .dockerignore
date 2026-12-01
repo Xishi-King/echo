@@ -1,0 +1,14 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.build.json
+!prisma/
+!prisma/schema.prisma
+!src/
+!src/**
+!knowledge/
+!knowledge/**
+!deploy/
+!deploy/cloud/
+!deploy/cloud/Dockerfile

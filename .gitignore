@@ -1,0 +1,31 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*.local
+data/*.db
+data/*.db-journal
+data/*.sqlite
+data/temp-audio/
+data/temp-tts/
+*.log
+.DS_Store
+Thumbs.db
+prisma/generated/
+deploy/cloud/cloud.env
+data/official-profiles.json
+deploy/cloud/cloud-napcat.env
+deploy/cloud/prepared/
+deploy/cloud/napcat-config/
+
+# 真实模型评测录制产物（含模型原文，不进版本库）
+eval-results/
+
+# Local databases and runtime data
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+prisma/data/
+
