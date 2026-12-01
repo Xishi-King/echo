@@ -1,3 +1,5 @@
+﻿<p align="center"><img src="docs/images/echo-avatar.jpg" width="180" alt="Echo"></p>
+
 # Echo — 英语教学 QQ 机器人与教学工作台
 
 Echo 是一个面向英语教学团队的 QQ 机器人与网页工作台：支持班级名单、练习报表、日精进与接龙收集、学情汇总、考核提醒和英语学习对话。
